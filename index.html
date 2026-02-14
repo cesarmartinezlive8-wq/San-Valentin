@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Yaneidys ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Contenedor efecto cristal */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            text-align: center;
+            max-width: 85%;
+            width: 350px;
+            border: 2px solid rgba(255,255,255,0.8);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d63384;
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .hidden-content {
+            display: none;
+            animation: slideUp 1s ease;
+        }
+
+        .love-text {
+            font-size: 1.1rem;
+            color: #444;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        button {
+            background: linear-gradient(to right, #ff512f, #dd2476);
+            border: none;
+            padding: 15px 40px;
+            color: white;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(221, 36, 118, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: 600;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(221, 36, 118, 0.4);
+        }
+
+        /* Animación de la lluvia de corazones */
+        .heart-rain {
+            position: fixed;
+            top: -10vh;
+            font-size: 2rem;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .photo-placeholder {
+            font-size: 60px;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="photo-placeholder">🌹</div>
+        <h1 id="mainTitle">Yaneidys</h1>
+        <p id="subTitle">Tengo un detalle para ti</p>
+
+        <button onclick="abrirCarta()" id="btnOpen">Ver sorpresa</button>
+
+        <div class="hidden-content" id="carta">
+            <h2 style="color: #ff512f; margin-bottom: 5px;">¡Te Amo!</h2>
+            <div class="love-text">
+                <!-- PUEDES EDITAR ESTE MENSAJE -->
+                Eres la mujer de mi vida.<br>
+                Gracias por cada momento juntos.<br>
+                Haces mi mundo más bonito.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function abrirCarta() {
+            // Ocultar botón y subtítulo
+            document.getElementById('btnOpen').style.display = 'none';
+            document.getElementById('subTitle').style.display = 'none';
+            
+            // Mostrar mensaje
+            document.getElementById('carta').style.display = 'block';
+            
+            // Cambiar título
+            document.getElementById('mainTitle').innerText = "Para mi Esposa";
+            
+            // Iniciar lluvia de corazones
+            crearLluvia();
+        }
+
+        function crearLluvia() {
+            const emojis = ['❤️', '💖', '🌹', '✨', '😍', '💕'];
+            
+            // Crear 50 corazones
+            for(let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart-rain');
+                    heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                    
+                    // Posición aleatoria
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    
+                    // Tamaño aleatorio
+                    heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    
+                    // Velocidad aleatoria
+                    heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Eliminar el elemento después de que caiga para no saturar el celular
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 5000);
+                }, i * 100); // Retraso en cascada
+            }
+        }
+    </script>
+</body>
+</html>
